@@ -1,0 +1,52 @@
+[data-scriptoscope-state] > .scheme-frame { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.classicyWindow[data-scriptoscope-frame] {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  box-sizing: border-box;
+}
+[data-scriptoscope-frame]::before, [data-scriptoscope-frame]::after { display: none; }
+[data-scriptoscope-frame].collapsed { height: var(--frame-shade) !important; }
+[data-scriptoscope-frame].collapsed > .classicyWindowContents { display: none !important; }
+[data-scriptoscope-frame] > .classicyWindowTitleBar {
+  height: var(--frame-y) !important;
+  margin: 0 !important;
+  width: 100% !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  z-index: 3;
+}
+[data-scriptoscope-frame] > .classicyWindowContents:not(.collapsed),
+[data-scriptoscope-frame] > .classicyWindowTitleBar .classicyWindowControlBox,
+[data-scriptoscope-frame] > .classicyWindowResizer[data-art] {
+  position: absolute !important;
+  left: var(--frame-x) !important;
+  top: var(--frame-y) !important;
+  width: var(--frame-w) !important;
+  height: var(--frame-h) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+[data-scriptoscope-frame] > .classicyWindowContents {
+  z-index: 1;
+  background: transparent !important;
+}
+[data-scriptoscope-frame] > .classicyWindowTitleBar .classicyWindowControlBox { z-index: 1; }
+[data-scriptoscope-frame] > .classicyWindowTitleBar .classicyWindowControlBox > * { width: 100% !important; height: 100% !important; }
+[data-scriptoscope-frame] > .classicyWindowResizer { z-index: 3; }
+[data-scriptoscope-frame] > .classicyWindowResizer[data-art] { opacity: 0; }
+[data-scriptoscope-frame] > .classicyWindowTitleBar .classicyWindowTitle,
+[data-scriptoscope-frame] > .classicyWindowTitleBar .classicyWindowControlBox > * { opacity: 0; }
+[data-scriptoscope-frame] > .classicyWindowTitleBar .classicyWindowControlBox { background: transparent !important; box-shadow: none !important; }
+[data-scriptoscope-frame] > .classicyWindowTitleBar .classicyWindowControlBox:has(:focus-visible) {
+  outline: 2px solid white;
+  box-shadow: 0 0 0 3px black !important;
+}
+[data-scriptoscope-frame] > .classicyWindowResizer:not([data-art]) {
+  right: var(--frame-right) !important;
+  bottom: var(--frame-bottom) !important;
+}

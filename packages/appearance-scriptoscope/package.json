@@ -1,0 +1,14 @@
+{
+  "name": "@scriptoscope/classicy",
+  "version": "0.0.0-experimental.1",
+  "private": true,
+  "description": "Experimental Scriptoscope appearance for Classicy",
+  "type": "module",
+  "exports": "./index.js",
+  "files": ["index.js", "decoration.js", "frames.css", "README.md", "LICENSE"],
+  "peerDependencies": {
+    "@classicy/classicy": "4.7.4 - 4.7.5",
+    "@classicy/appearance-platinum": "4.7.4 - 4.7.5",
+    "@khawkins98/scriptoscope": ">=0.11.0"
+  }
+}

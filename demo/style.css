@@ -1,0 +1,37 @@
+.note { padding: 10px; }
+.note textarea { display: block; width: 100%; box-sizing: border-box; height: 68px; margin-bottom: 8px; resize: none; }
+.note [role=status] { font-size: 12px; }
+.note .command { display: block; margin-bottom: 10px; }
+.note [role=status]:not(:empty) { margin-top: 8px; }
+.counter { padding: 0 12px; min-height: 260px; }
+.counter button { margin-right: 8px; }
+html, body { height: 100%; margin: 0; }
+body { display: flex; flex-direction: column; background: #22242b; color: #f9f5eb; }
+body > main { flex: 1; min-height: 0; overflow: auto; }
+#root { height: 100%; min-width: 1170px; min-height: 625px; position: relative; isolation: isolate; color: black; }
+#root > p { color: white; margin: 24px; }
+.launcher, .about { font: 14px system-ui, sans-serif; display: flex; align-items: center; gap: 20px; padding: 14px 2vw; flex-wrap: wrap; }
+.launcher h1 { font-size: 19px; display: flex; align-items: center; gap: 8px; margin: 0 auto 0 0; }
+.launcher svg { margin-right: 5px; transform: rotate(-8deg); }
+.launcher h1 span, .about { color: #c7c7cf; }
+.launcher button { font: 600 14px system-ui; padding: 8px 14px; border: 1px solid #676977; border-radius: 6px; background: transparent; color: inherit; cursor: pointer; }
+.launcher button:first-child { color: #25232a; background: #ffce75; border-color: #ffce75; }
+.launcher button:hover { border-color: white; }
+.launcher a, .about a { color: inherit; text-underline-offset: 3px; }
+.about { font-size: 13px; padding-block: 10px; }
+.about span { margin-right: auto; }
+.frames { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.frames select { max-width: 146px; }
+.open-file { cursor: pointer; position: relative; text-decoration: underline; }
+.open-file input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; }
+.open-file:focus-within { outline: 2px solid #2650bf; }
+.note p { font-size: 13px; margin-block: 6px; }
+@media (max-width: 750px) {
+  .about, .launcher { gap: 8px; padding: 8px 12px; }
+  .launcher h1 { width: 100%; }
+  .launcher a { font-size: 12px; }
+}
+
+#root .classicyWindow.collapsed > .classicyWindowContents { display: none !important; }
+.open-file:has(:disabled) { opacity: .55; text-decoration: none; }
+.open-file input:disabled { cursor: default; }
