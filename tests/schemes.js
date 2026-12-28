@@ -1,4 +1,4 @@
-// Fixed local comparison set. Only the original Reference scheme is bundled.
+// Fixed local comparison set. These optional archives are excluded from the build.
 export const archives = {
   '1984': ['1984', 'scheme.sit'],
   'platinum-8': ['Platinum 8', 'scheme.sit'],

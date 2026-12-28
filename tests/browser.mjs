@@ -88,6 +88,12 @@ async function check(engine) {
     const zoom = tools.getByRole('button', { name: 'Zoom' });
     const collapse = tools.locator('[data-classicy-control=collapse] [role=button]');
     await expect(tools).toHaveAttribute('data-scriptoscope-frame', 'reference');
+    const bundled = ['crayon-os', 'apple-lisa'];
+    for (const id of [...bundled, 'reference']) {
+      await picker.selectOption(id);
+      await expect(tools).toHaveAttribute('data-scriptoscope-frame', id);
+      await expect(utility).toBeVisible();
+    }
     const open = (host, file) => host.locator('input[type=file]').setInputFiles(file);
     const archive = key => join(themes, key, archives[key][1]);
     if (themes) {
@@ -180,7 +186,7 @@ async function check(engine) {
     await other.locator('.note').evaluate(node => { node.dataset.scriptoscopeScheme = 'reference'; });
     await select.selectOption(delayedKey);
     await expect(h).toHaveAttribute('data-scriptoscope-frame', /local-/);
-    const keys = ['', 'reference', await select.inputValue()];
+    const keys = ['', 'reference', await select.inputValue(), ...bundled];
     if (themes) {
       for (const id of ['1984', 'platinum-8']) {
         await open(h, archive(id));

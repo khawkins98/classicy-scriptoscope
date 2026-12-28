@@ -5,6 +5,8 @@ package and static desktop demo. [Scriptoscope](https://github.com/khawkins98/sc
 draws Kaleidoscope frames around live HTML. Classicy owns the controls,
 window commands, keyboard behavior and stacking.
 
+[Try the live desktop](https://khawkins98.github.io/classicy-scriptoscope/)
+
 ## Run a clean checkout
 
 Use Node 24 with npm, Git and tar. The first command fetches a pinned
@@ -22,8 +24,10 @@ large screen and scrolls on smaller displays.
 
 ### Try it
 
-1. Notebook opens on launch. Edit one note, switch its **Frame** between
-   Reference and Classicy Platinum, then resize, zoom, shade and restore it.
+1. Notebook opens on launch. Set **Frame** to **Crayon OS** in Draft and
+   **Apple Lisa for K2.1** in Ideas. Try resizing, zooming and shading each
+   window. Choose **Reference** or **Classicy Platinum** to switch back.
+   The browser fetches each historical archive on first selection.
 2. **Open scheme…** selects a local Kaleidoscope `.sit` or `.rsrc` for one
    window. Files are read in this tab. The demo has no upload endpoint.
    Use trusted files. The cache lasts until shutdown. Reload after 12
@@ -77,7 +81,7 @@ check package switching, local file success, stale reads and failure, control av
 Tab focus behind a zoomed window, backward selection, editor visibility,
 actual resize drags, switching packages while shaded, keyboard restore,
 partial reopen, narrow fallback and requests under the project path.
-The build checks the archive against the pinned Reference bytes and verifies
+The build compares all three archives with their pinned originals and verifies
 the credits and dependency notices.
 
 For optional comparisons set `LOCAL_THEMES` to an absolute directory containing
@@ -99,15 +103,22 @@ including fonts, wallpaper, sound and a sample video, even for this muted
 demo. Check emitted files and embedded data in `dist/` before confirming
 redistribution rights. Platinum excludes fonts from its Unlicense. Its
 font notes in `credits.txt` list no license for VCR OSD Mono. Omit or replace
-any assets without permission before deployment. The Reference archive
-check and generated notices do not establish redistribution rights.
+any assets without permission before deployment. The archive
+checks and generated notices do not establish redistribution rights.
 
 ## Credits and status
 
 Thanks to Robbie Byrd and the Classicy contributors for the desktop,
 Platinum and the separation between window behavior and appearance.
 Scriptoscope Reference is an original design by the Scriptoscope contributors.
-The site emits its metadata, source SHA, licenses, decoding notices and font
+The two community schemes ship as complete, unmodified StuffIt archives
+from the pinned Scriptoscope checkout. [Crayon OS](https://macthemes.garden/themes/a83c1d81e770-Crayon-OS)
+by Karl von Laudermann includes its Read Me and Desktop file.
+[Apple Lisa for K2.1](https://macthemes.garden/themes/f27478bdca3f-Apple-Lisa)
+by R. Bensam and E. Deans remains together with its icons and Readme.
+The original terms apply to each archive.
+
+The site emits scheme metadata, source SHA, licenses, decoding notices and font
 notes in `credits.txt`, with Vite's library notices in `dependencies.md`.
 First-party integration code is [MIT licensed](LICENSE). Dependencies and
 font files retain their own terms. User-supplied themes remain separate.

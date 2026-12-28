@@ -3,6 +3,7 @@ import { defineConfig } from 'vite';
 import { revision } from './scripts/version.mjs';
 
 const credits = [
+  '.runtime/crayon-os/meta.json', '.runtime/apple-lisa/meta.json',
   'LICENSE', '.runtime/meta.json', '.runtime/package/LICENSE', '.runtime/package/THIRD_PARTY_NOTICES',
   'node_modules/@classicy/classicy/LICENSE', 'node_modules/@classicy/appearance-platinum/LICENSE',
   'node_modules/@classicy/appearance-platinum/src/assets/fonts/README.md',

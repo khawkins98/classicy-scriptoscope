@@ -26,6 +26,12 @@ try {
   for (const file of ['scheme.rsrc', 'meta.json']) {
     cpSync(join(dir, 'authoring/schemes/scriptoscope', file), join(out, file));
   }
+  // Keep the entire StuffIt bundles, including documentation and desktop files.
+  for (const id of ['crayon-os', 'apple-lisa']) {
+    for (const file of ['scheme.sit', 'meta.json']) {
+      cpSync(join(dir, 'themes', id, file), join(out, id, file));
+    }
+  }
   writeFileSync(join(out, 'revision.txt'), revision + '\n');
 } finally {
   rmSync(dir, { recursive: true, force: true });

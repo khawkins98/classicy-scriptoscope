@@ -32,6 +32,8 @@ function FramePicker({ children }) {
     }}>
       <option value="">Classicy Platinum</option>
       <option value="reference">Reference</option>
+      <option value="crayon-os">Crayon OS</option>
+      <option value="apple-lisa">Apple Lisa for K2.1</option>
       {files.map(({key, name}) => <option key={key} value={key}>{name}</option>)}
     </select></label>
     <label className="open-file">Open scheme…
