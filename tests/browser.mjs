@@ -151,6 +151,9 @@ async function check(engine) {
     await allow.check();
     await picker.selectOption('reference');
     await expect(tools).toHaveAttribute('data-scriptoscope-frame', 'reference');
+    // This utility frame is narrower when shaded.
+    await open(tools, '.runtime/tests/animals/scheme.sit');
+    await shadeAndRestore(tools, allow);
     await tools.getByRole('button', { name: 'Close' }).click();
     await expect(tools).toHaveCount(0);
     console.log(engine.name(), 'utility, zoom, command fallback, shade, keyboard restore and close');
@@ -253,18 +256,21 @@ async function check(engine) {
       assert(await editor.evaluate(e => e.isConnected));
       console.log(engine.name(), scheme, 'resize, zoom, shade, keyboard restore');
     }
+    // The 1138 document frame is one pixel narrower when shaded.
+    const more = ['.runtime/tests/1138/scheme.rsrc'];
+    if (themes) more.push(...['apple-platinum-2', 'slimes', 'windows-95'].map(archive));
+    for (const file of more) {
+      await open(h, file);
+      await shadeAndRestore(h, text);
+      await expect(text).toHaveValue('A live document');
+      console.log(engine.name(), file, 'shade and restore');
+    }
     if (themes) {
-      for (const scheme of ['1138', 'apple-platinum-2', 'slimes', 'windows-95']) {
-        await open(h, archive(scheme));
-        await expect(h).toHaveAttribute('data-scriptoscope-frame', await select.inputValue());
-        await expect(text).toHaveValue('A live document');
-        assert.deepEqual(await frame.boundingBox(), await h.boundingBox());
-      }
       await open(h, archive('beos-r503'));
       await expect(h.locator('[role=status]')).toContainText('lacks a collapse button');
       await expect(frame).toHaveCount(0);
       await expect(control('collapse')).toBeVisible();
-      console.log(engine.name(), 'four more archives and missing Collapse fallback');
+      console.log(engine.name(), 'missing Collapse fallback');
     }
     await control('close').click();
     await expect(h).toHaveCount(0);
@@ -299,4 +305,28 @@ async function check(engine) {
   } finally {
     await browser.close();
   }
+}
+
+// The frame must stay in place and match the window through both changes.
+async function shadeAndRestore(host, content) {
+  const key = await host.locator('select').inputValue();
+  assert(key);
+  await expect(host).toHaveAttribute('data-scriptoscope-frame', key);
+  const frame = host.locator('.scheme-frame > *');
+  const collapse = host.locator('[data-classicy-control=collapse] [role=button]');
+  const matches = state => expect.poll(() => host.evaluate(node => {
+    const art = node.querySelector('.scheme-frame > *');
+    return [node.dataset.scriptoscopeFrame, art?.offsetWidth - node.offsetWidth,
+      art?.offsetHeight - node.offsetHeight, art?.dataset.scriptoscopeCurrentState];
+  })).toEqual([key, 0, 0, state]);
+  const before = await host.boundingBox();
+  const state = await frame.getAttribute('data-scriptoscope-current-state');
+  await collapse.click();
+  await expect(content).toBeHidden();
+  await expect.poll(async () => (await host.boundingBox()).height).toBeLessThan(before.height);
+  await matches(state);
+  await collapse.press('Enter');
+  await expect(content).toBeVisible();
+  await expect.poll(() => host.boundingBox()).toEqual(before);
+  await matches(state);
 }

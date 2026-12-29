@@ -32,6 +32,11 @@ try {
       cpSync(join(dir, 'themes', id, file), join(out, id, file));
     }
   }
+  // Browser checks only. These frames change width when shaded, unlike the
+  // bundled schemes. They never enter the site.
+  for (const file of ['1138/scheme.rsrc', 'animals/scheme.sit']) {
+    cpSync(join(dir, 'themes', file), join(out, 'tests', file));
+  }
   writeFileSync(join(out, 'revision.txt'), revision + '\n');
 } finally {
   rmSync(dir, { recursive: true, force: true });

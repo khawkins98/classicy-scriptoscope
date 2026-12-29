@@ -6,5 +6,4 @@ export const archives = {
   'slimes': ['Slimes', 'scheme.sit'],
   'windows-95': ['Windows 95', 'scheme.sit'],
   'beos-r503': ['BeOS R5.0.3', 'scheme.sit'],
-  '1138': ['1138', 'scheme.rsrc'],
 };
