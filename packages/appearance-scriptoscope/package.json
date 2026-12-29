@@ -7,8 +7,8 @@
   "exports": "./index.js",
   "files": ["index.js", "decoration.js", "frames.css", "README.md", "LICENSE"],
   "peerDependencies": {
-    "@classicy/classicy": "4.7.4 - 4.7.5",
-    "@classicy/appearance-platinum": "4.7.4 - 4.7.5",
+    "@classicy/classicy": "4.7.4 - 4.7.7",
+    "@classicy/appearance-platinum": "4.7.4 - 4.7.7",
     "@khawkins98/scriptoscope": ">=0.11.0"
   }
 }

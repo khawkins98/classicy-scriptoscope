@@ -26,7 +26,8 @@ export function decorate(host, load, pending, fallback) {
   layer.className = 'scheme-frame';
   layer.inert = true;
   host.append(layer);
-  let scheme, pressedWidget, extent, previous;
+  let scheme, pressedWidget, previous;
+  let extents = {}; // Last measured borders, keyed by shaded.
   let generation = 0;
 
   function reset() {
@@ -58,20 +59,22 @@ export function decorate(host, load, pending, fallback) {
     try {
       const theme = await load(scheme);
       if (id !== generation) return;
-      // Classicy specifies outer sizes. Measure the decoration once per
-      // scheme. Both supported window types shade to zero content
-      // height, even when first attached to an already shaded host.
-      if (!extent) {
-        const sample = await renderWindow(theme, { title, state, windowType: normal, width, height });
+      // Classicy specifies outer sizes. Fit the content to the frame each
+      // paint actually composes. Shading or an empty title can change its
+      // borders, so check every paint and refit if the last measurement is off.
+      // Both supported window types shade to zero content height.
+      let extent = extents[collapsed] ?? { x: 0, y: 0 };
+      let frame, g;
+      for (let pass = 0; pass < 3; pass++) {
+        frame = await renderWindow(theme, {
+          ...options, width: width - extent.x, height: collapsed ? 0 : height - extent.y,
+        });
         if (id !== generation) return;
-        const g = getWindowGeometry(sample);
+        g = getWindowGeometry(frame);
+        if (g.width === width && (collapsed || g.height === height)) break;
         extent = { x: g.width - g.body.w, y: g.height - g.body.h };
       }
-      const frame = await renderWindow(theme, {
-        ...options, width: width - extent.x, height: collapsed ? 0 : height - extent.y,
-      });
-      if (id !== generation) return;
-      const g = getWindowGeometry(frame);
+      extents[collapsed] = extent;
       const controls = [...bar.querySelectorAll('[data-classicy-control]')];
       const roles = controls.map(c => c.dataset.classicyControl);
       const rects = roles.map(role => g.widgets.find(w => w.role === role)?.rect);
@@ -134,7 +137,7 @@ export function decorate(host, load, pending, fallback) {
         // The new archive may take time to load. Keep native commands
         // visible and usable until their matching artwork is ready.
         if (host.hasAttribute('data-scriptoscope-frame')) reset();
-        extent = undefined;
+        extents = {};
       }
       scheme = next;
       paint();

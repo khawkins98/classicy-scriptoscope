@@ -1,6 +1,6 @@
 # @scriptoscope/classicy
 
-Experimental local appearance package for Classicy 4.7.5. Thanks to Robbie
+Experimental local appearance package for Classicy 4.7.7. Thanks to Robbie
 Byrd and the [Classicy contributors](https://github.com/robbiebyrd/classicy).
 The app supplies its own licensed schemes. No scheme or Platinum assets are
 copied into this tarball. The browser build needs CSS import support.
@@ -73,5 +73,6 @@ and hits are rectangular. Untested arrangements include dialogs, side
 titles, custom headers and desktops inside shadow roots. Package switches
 and fallback can change border widths. Native controls remain available
 while a different scheme loads. Top-titled windows use zero content
-height while shaded, including when first attached in that state. Recheck all assumptions before
-upgrading Classicy. See [the experiment tracker](https://github.com/khawkins98/scriptoscope/issues/702).
+height while shaded, including when first attached in that state. Each
+paint is measured and refitted if its borders differ from the last one, as
+some shaded frames do. Recheck all assumptions before upgrading Classicy. See [the experiment tracker](https://github.com/khawkins98/scriptoscope/issues/702).
