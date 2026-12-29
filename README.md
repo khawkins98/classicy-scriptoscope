@@ -7,6 +7,11 @@ window commands, keyboard behavior and stacking.
 
 [Try the live desktop](https://khawkins98.github.io/classicy-scriptoscope/)
 
+**Status.** This is a proof of concept. Classicy is building
+[a converter](https://github.com/robbiebyrd/classicy/pull/422) that turns a
+Kaleidoscope scheme into a native appearance package. That is the intended
+long-term route. This demo stays small and gets fixes for existing behavior.
+
 ## Run a clean checkout
 
 Use Node 24 with npm, Git and tar. The first command fetches a pinned
@@ -65,7 +70,7 @@ large screen and scrolls on smaller displays.
   satisfies the same checks.
 - `npm run pack:appearance` creates a private local tarball. For a separate
   React project install that archive and the matching `.runtime/*.tgz` with
-  both Classicy peers at 4.7.5. Follow the [mount example](packages/appearance-scriptoscope/README.md).
+  both Classicy peers at 4.7.7. Follow the [mount example](packages/appearance-scriptoscope/README.md).
   No package is published by this repository.
 
 ## Tests
@@ -79,13 +84,15 @@ npm test
 The test starts and closes its own preview server. Chromium and Firefox
 check package switching, local file success, stale reads and failure, control availability,
 Tab focus behind a zoomed window, backward selection, editor visibility,
-actual resize drags, switching packages while shaded, keyboard restore,
+actual resize drags, shading frames whose width changes, switching packages while shaded, keyboard restore,
 partial reopen, narrow fallback and requests under the project path.
 The build compares all three archives with their pinned originals and verifies
-the credits and dependency notices.
+the credits and dependency notices. The bootstrap also keeps the 1138 and
+Animals archives in `.runtime/tests` for the shading checks. They never
+enter the site.
 
 For optional comparisons set `LOCAL_THEMES` to an absolute directory containing
-the seven [comparison inputs](tests/schemes.js) under their named subfolders.
+the six [comparison inputs](tests/schemes.js) under their named subfolders.
 Run `LOCAL_THEMES=/path/to/themes npm test`. Playwright opens each file through
 the same browser picker. These assets never enter the Vite build.
 
