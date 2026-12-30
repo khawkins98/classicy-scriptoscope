@@ -141,7 +141,7 @@ async function check(engine) {
       };
     });
     await holdRead();
-    await open(tools, '.runtime/scheme.rsrc');
+    await open(tools, '.schemes/scheme.rsrc');
     await page.waitForFunction(() => !!window.releaseRead);
     await allow.uncheck();
     await expect(zoom).toHaveCount(0);
@@ -152,7 +152,7 @@ async function check(engine) {
     await picker.selectOption('reference');
     await expect(tools).toHaveAttribute('data-scriptoscope-frame', 'reference');
     // This utility frame is narrower when shaded.
-    await open(tools, '.runtime/tests/animals/scheme.sit');
+    await open(tools, '.schemes/tests/animals/scheme.sit');
     await shadeAndRestore(tools, allow);
     await tools.getByRole('button', { name: 'Close' }).click();
     await expect(tools).toHaveCount(0);
@@ -175,7 +175,7 @@ async function check(engine) {
     await expect(frame).toHaveCount(0);
     // Hold a real File read while a newer selection takes effect.
     await holdRead();
-    await open(h, '.runtime/scheme.rsrc');
+    await open(h, '.schemes/scheme.rsrc');
     await page.waitForFunction(() => !!window.releaseRead);
     const delayedKey = await select.inputValue();
     await select.selectOption('reference');
@@ -257,7 +257,7 @@ async function check(engine) {
       console.log(engine.name(), scheme, 'resize, zoom, shade, keyboard restore');
     }
     // The 1138 document frame is one pixel narrower when shaded.
-    const more = ['.runtime/tests/1138/scheme.rsrc'];
+    const more = ['.schemes/tests/1138/scheme.rsrc'];
     if (themes) more.push(...['apple-platinum-2', 'slimes', 'windows-95'].map(archive));
     for (const file of more) {
       await open(h, file);

@@ -14,9 +14,10 @@ long-term route. This demo stays small and gets fixes for existing behavior.
 
 ## Run a clean checkout
 
-Use Node 24 with npm, Git and tar. The first command fetches a pinned
-Scriptoscope commit from GitHub and installs both projects' locked dependencies.
-It needs network access. No sibling repository or private archive is needed.
+Use Node 24 with npm and Git. The first command installs the locked npm
+packages, including Scriptoscope 0.12.0, and fetches the scheme archives from
+the matching Scriptoscope commit. It needs network access. No sibling
+repository or private archive is needed.
 
 ```sh
 npm run bootstrap
@@ -60,17 +61,16 @@ large screen and scrolls on smaller displays.
   Classicy markup, re-scopes CSS and uses rectangular targets. Native
   fallback can change border widths. Only top-titled documents and utilities
   at renderer scale 1 have been exercised.
-- [The pin](scripts/version.mjs) selects the merged renderer including
-  Scriptoscope #696 and #699. The npm 0.11.0 build lacks the required export.
-  The bootstrap builds in a temporary directory, packs with lifecycle hooks
-  disabled and unpacks the result into the ignored `.runtime/package` link
-  target. The two apps and the adapter share one renderer. To upgrade, review
-  the new SHA, change the pin, regenerate the local runtime and lockfile if
-  needed and rerun the browser checks. Switch to a registry release once it
-  satisfies the same checks.
+- Scriptoscope comes from npm. The two apps and the adapter share one
+  renderer. The package leaves out scheme archives, so
+  [a script](scripts/schemes.mjs) fetches them into the ignored `.schemes`
+  folder from [the commit](scripts/version.mjs) behind the same release. To
+  upgrade, change the npm version, the commit and the adapter's peer range
+  together, then rerun the bootstrap and browser checks. The build stops if
+  the commit and the installed version disagree.
 - `npm run pack:appearance` creates a private local tarball. For a separate
-  React project install that archive and the matching `.runtime/*.tgz` with
-  both Classicy peers at 4.7.7. Follow the [mount example](packages/appearance-scriptoscope/README.md).
+  React project install that archive with `@khawkins98/scriptoscope@0.12.0`
+  and both Classicy peers at 4.7.7. Follow the [mount example](packages/appearance-scriptoscope/README.md).
   No package is published by this repository.
 
 ## Tests
@@ -88,7 +88,7 @@ actual resize drags, shading frames whose width changes, switching packages whil
 partial reopen, narrow fallback and requests under the project path.
 The build compares all three archives with their pinned originals and verifies
 the credits and dependency notices. The bootstrap also keeps the 1138 and
-Animals archives in `.runtime/tests` for the shading checks. They never
+Animals archives in `.schemes/tests` for the shading checks. They never
 enter the site.
 
 For optional comparisons set `LOCAL_THEMES` to an absolute directory containing
@@ -119,7 +119,7 @@ Thanks to Robbie Byrd and the Classicy contributors for the desktop,
 Platinum and the separation between window behavior and appearance.
 Scriptoscope Reference is an original design by the Scriptoscope contributors.
 The two community schemes ship as complete, unmodified StuffIt archives
-from the pinned Scriptoscope checkout. [Crayon OS](https://macthemes.garden/themes/a83c1d81e770-Crayon-OS)
+from the Scriptoscope 0.12.0 source. [Crayon OS](https://macthemes.garden/themes/a83c1d81e770-Crayon-OS)
 by Karl von Laudermann includes its Read Me and Desktop file.
 [Apple Lisa for K2.1](https://macthemes.garden/themes/f27478bdca3f-Apple-Lisa)
 by R. Bensam and E. Deans remains together with its icons and Readme.

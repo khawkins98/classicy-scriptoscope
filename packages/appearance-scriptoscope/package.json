@@ -9,6 +9,6 @@
   "peerDependencies": {
     "@classicy/classicy": "4.7.4 - 4.7.7",
     "@classicy/appearance-platinum": "4.7.4 - 4.7.7",
-    "@khawkins98/scriptoscope": ">=0.11.0"
+    "@khawkins98/scriptoscope": "^0.12.0"
   }
 }

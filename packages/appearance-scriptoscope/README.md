@@ -5,10 +5,8 @@ Byrd and the [Classicy contributors](https://github.com/robbiebyrd/classicy).
 The app supplies its own licensed schemes. No scheme or Platinum assets are
 copied into this tarball. The browser build needs CSS import support.
 
-Use the local Scriptoscope build containing `getWindowGeometry` and the
-side-utility fixes (Scriptoscope PRs #696 and #699). The checkout still says
-0.11.0, so a semver match alone cannot establish compatibility. See the repository
-README for packing instructions. Install Classicy and its matching Platinum
+It needs `@khawkins98/scriptoscope` 0.12, the first release with
+`getWindowGeometry`. See the repository README for packing instructions. Install Classicy and its matching Platinum
 package together, with React and React DOM. This package is private.
 
 ## Mount one desktop
