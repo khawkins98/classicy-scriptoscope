@@ -2,9 +2,10 @@ import { readFileSync } from 'node:fs';
 import { defineConfig } from 'vite';
 import { revision } from './scripts/version.mjs';
 
+const { version } = JSON.parse(readFileSync('node_modules/@khawkins98/scriptoscope/package.json', 'utf8'));
 const credits = [
-  '.runtime/crayon-os/meta.json', '.runtime/apple-lisa/meta.json',
-  'LICENSE', '.runtime/meta.json', '.runtime/package/LICENSE', '.runtime/package/THIRD_PARTY_NOTICES',
+  '.schemes/crayon-os/meta.json', '.schemes/apple-lisa/meta.json',
+  'LICENSE', '.schemes/meta.json', 'node_modules/@khawkins98/scriptoscope/LICENSE', 'node_modules/@khawkins98/scriptoscope/THIRD_PARTY_NOTICES',
   'node_modules/@classicy/classicy/LICENSE', 'node_modules/@classicy/appearance-platinum/LICENSE',
   'node_modules/@classicy/appearance-platinum/src/assets/fonts/README.md',
   'node_modules/@classicy/appearance-platinum/src/assets/fonts/ClassicySchoolbook12-LICENSE.txt',
@@ -19,7 +20,7 @@ export default defineConfig({
       server.middlewares.use('/classicy-scriptoscope/credits.txt', (_, res) => res.end(credits));
     },
     generateBundle() {
-      const source = `Scriptoscope × Classicy\n\nScriptoscope commit ${revision}\nThanks to Robbie Byrd and the Classicy contributors.\nSee dependencies.md for additional license notices.\n\n${credits}`;
+      const source = `Scriptoscope × Classicy\n\nScriptoscope ${version} from npm, scheme archives from commit ${revision}\nThanks to Robbie Byrd and the Classicy contributors.\nSee dependencies.md for additional license notices.\n\n${credits}`;
       this.emitFile({ type: 'asset', fileName: 'credits.txt', source });
     },
   }],

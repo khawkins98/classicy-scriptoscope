@@ -12,9 +12,9 @@ assert.equal(archives.length, expected.length, 'Unexpected number of bundled sch
 const credits = readFileSync('dist/credits.txt', 'utf8');
 assert(credits.includes(revision));
 for (const [file, metadata] of expected) {
-  const original = readFileSync('.runtime/' + file);
+  const original = readFileSync('.schemes/' + file);
   assert(archives.some(asset => readFileSync('dist/' + asset).equals(original)), file);
-  assert(credits.includes(readFileSync('.runtime/' + metadata, 'utf8')), metadata);
+  assert(credits.includes(readFileSync('.schemes/' + metadata, 'utf8')), metadata);
 }
 assert(readFileSync('dist/dependencies.md', 'utf8').includes('@classicy/classicy'));
 console.log('Three scheme archives, provenance and notices verified for ' + revision);

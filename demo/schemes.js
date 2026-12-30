@@ -1,7 +1,7 @@
 import { loadOwnedKaleidoscopeScheme } from '@khawkins98/scriptoscope';
-import reference from '../.runtime/scheme.rsrc?url';
-import crayon from '../.runtime/crayon-os/scheme.sit?url';
-import lisa from '../.runtime/apple-lisa/scheme.sit?url';
+import reference from '../.schemes/scheme.rsrc?url';
+import crayon from '../.schemes/crayon-os/scheme.sit?url';
+import lisa from '../.schemes/apple-lisa/scheme.sit?url';
 
 export const schemes = {
   reference: () => loadOwnedKaleidoscopeScheme(reference),
